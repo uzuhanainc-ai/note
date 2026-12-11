@@ -18,5 +18,15 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 </head>
 <body>
 <iframe src="https://script.google.com/macros/s/AKfycbz9EAO0DqMktDSQ0IgsGavXw5Zds1DeHjcrSKU203oblD1botk1hn2GR9Ky08Y9zM9hAw/exec" allow="clipboard-write"></iframe>
+<script>
+/* 대시보드(안쪽 화면)의 로그인·매장 iPad 등록을 이 페이지 저장소에 보관 (iPad 앱을 닫아도 유지) */
+window.addEventListener('message', function (e) {
+  var h = ''; try { h = new URL(e.origin).hostname; } catch (x) { return; }
+  if (!/\.googleusercontent\.com$/.test(h) || !e.data || !e.source) return;
+  var d = e.data;
+  if (d.note === 'get') e.source.postMessage({ note: 'kv', note_tok: localStorage.getItem('note_tok') || '', note_dev: localStorage.getItem('note_dev') || '' }, e.origin);
+  else if (d.note === 'set' && (d.k === 'note_tok' || d.k === 'note_dev')) { if (d.v) localStorage.setItem(d.k, String(d.v)); else localStorage.removeItem(d.k); }
+});
+</script>
 </body>
 </html>
